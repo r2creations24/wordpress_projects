@@ -1,0 +1,60 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-r2creations24-my-custom-blocks-mypiechart {
+	background-color: var(--bg-color);
+	color: #fff;
+	padding: 2px;
+    display: block;
+    align-items: center;
+}
+
+.wp-block-r2creations24-my-custom-blocks-mypiechart .header {
+    margin: 0;
+    text-align: center;
+    padding-top: 15px;
+    text-shadow: 3px 3px black;
+    color: white
+}
+
+.wp-block-r2creations24-my-custom-blocks-mypiechart .center {
+    display: inline-flex;
+    align-items: center;
+    width: 100%;
+    margin: auto;
+    justify-content: space-evenly;
+}
+
+#piechartTest {
+    width: 50%;
+    display: inline;
+    aspect-ratio: 1 / 1;
+}
+
+.wp-block-r2creations24-my-custom-blocks-mypiechart .center ul {
+	list-style: none;
+    width: 40%;
+    margin: 0;
+    padding: 0;
+}
+
+.wp-block-r2creations24-my-custom-blocks-mypiechart .center ul li {
+    padding: 5px 0 20px 0;
+    font-size: 12px;
+}
+
+.wp-block-r2creations24-my-custom-blocks-mypiechart .center ul li span:first-child {
+    background-color: red;
+    color: rgba(255, 255, 255, 0);
+    box-shadow: 2px 2px black;
+    padding: 5px;
+    margin: 5px;
+}
+
+.wp-block-r2creations24-my-custom-blocks-mypiechart .center ul li span:last-child {
+	align-content: center;
+}

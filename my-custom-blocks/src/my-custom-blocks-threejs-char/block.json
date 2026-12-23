@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "r2creations24/my-custom-blocks-threejs-char",
+	"version": "0.1.0",
+	"title": "My Custom Blocks ThreeJS Character",
+	"category": "widgets",
+	"icon": "smiley",
+	"description": "Custom blocks created by R2creations24.",
+	"example": {},
+	"attributes": {
+		"bgColor": {
+			"type": "string",
+			"default": "#219b8b"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "my-custom-blocks-threejs-char",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

@@ -1,0 +1,59 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "r2creations24/my-custom-blocks-table",
+	"version": "0.1.0",
+	"title": "My Custom Blocks Table",
+	"category": "widgets",
+	"icon": "smiley",
+	"description": "Custom blocks created by R2creations24.",
+	"example": {},
+  "attributes": {
+    "rowCount": {
+      "type": "number",
+      "default": 1
+    },
+    "columnCount": {
+      "type": "number",
+      "default": 2
+    },
+    "textColor": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "evenRowColor": {
+      "type": "string",
+      "default": "#219b8b"
+    },
+    "oddRowColor": {
+      "type": "string",
+      "default": "#21759b"
+    },
+    "content": {
+      "type": "array",
+      "default": [ {"cells": ["",""] } ],
+      "query": {
+        "cells": {
+          "type": "array",
+          "default": [],
+          "source": "query",
+          "query": {
+            "text": {
+              "type": "string",
+              "source": "text"
+            }
+          }
+        }
+      }
+    }
+  },
+	"supports": {
+		"html": false
+	},
+	"textdomain": "my-custom-blocks-table",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

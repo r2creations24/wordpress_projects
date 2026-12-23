@@ -1,0 +1,32 @@
+/**
+ * The following styles get applied inside the editor only.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-r2creations24-my-custom-blocks-image {
+	border: 1px dotted #f00;
+}
+
+.components-responsive-wrapper {
+	padding: 15px;
+}
+
+.components-responsive-wrapper__content {
+	width: 50%;
+	margin: auto;
+	background-color: aliceblue;
+}
+
+.img_pick_btn {
+	width: 100%;
+    display: inline-flex;
+    margin: auto;
+    justify-content: space-evenly;
+    margin: auto;
+    padding: 5px;
+}
+
+.img_btn_panel:has(button:hover) {
+	background-color: rgba(102, 102, 102, 0.233);
+}

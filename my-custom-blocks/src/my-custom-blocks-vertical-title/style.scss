@@ -1,0 +1,37 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-r2creations24-my-custom-blocks-vertical-title {
+    margin: auto;
+    align-items: center;
+    overflow-wrap: break-word;
+    display: flex;
+    padding: 15px;
+}
+
+.wp-block-r2creations24-my-custom-blocks-vertical-title .header {
+	transform: rotateZ(180deg);
+    writing-mode: vertical-lr;
+    text-shadow: 2px 2px var(--shadow-color), 0px 0px 10px var(--shadow-color);
+    text-decoration: underline;
+	align-self: flex-start;
+	color: var(--bg-content-color);
+	font-weight: 900;
+    margin: 0 10px 0 0;
+}
+
+.wp-block-r2creations24-my-custom-blocks-vertical-title .content {
+    width: 95%;
+	background-color: var(--bg-content-color);
+    border-radius: 25px;
+    padding: 15px;
+    box-shadow: inset 1px 1px 50px -6px var(--shadow-color), 8px 8px 8px var(--shadow-color);
+}
+
+.wp-block-r2creations24-my-custom-blocks-vertical-title p::first-letter {
+  font-size: 200%
+}

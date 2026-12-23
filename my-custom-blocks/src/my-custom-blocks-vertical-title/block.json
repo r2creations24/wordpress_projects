@@ -1,0 +1,38 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "r2creations24/my-custom-blocks-vertical-title",
+	"version": "0.1.0",
+	"title": "My Custom Blocks Vertical Title",
+	"category": "widgets",
+	"icon": "smiley",
+	"description": "Custom blocks created by R2creations24.",
+	"example": {},
+	"attributes": {
+		"bgContentColor": {
+			"type": "string",
+			"default": "#611e1ea1"
+		},
+		"shadowColor": {
+			"type": "string",
+			"default": "#000000"
+		},
+		"headerText": {
+			"type": "string",
+			"default": "Lorem Ipsum"
+		}
+	},
+	"supports": {
+		"html": false,
+		"color":{
+			"text": true,
+			"background": true
+		}
+	},
+	"textdomain": "my-custom-blocks-vertical-title",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

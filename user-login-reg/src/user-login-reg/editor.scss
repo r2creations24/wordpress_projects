@@ -1,0 +1,177 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+#custom-login-reg-login-wrapper {
+	color: var(--font-color);
+	background: linear-gradient(135deg, var(--form-color-one), var(--form-color-two));
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	box-sizing: content-box;
+	display: grid;
+  	justify-content: center;
+  	align-items: center;
+  	text-align: center;
+	padding: 40px;
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.22);
+    box-shadow:
+        0 8px 32px rgba(0,0,0,0.25);
+
+    animation: slideUp .7s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+#custom-login-reg-login-wrapper h2 {
+	color: var(--font-color);
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+ #custom-login-reg-login-wrapper .input {
+    width: 100%;
+    padding: 14px 18px;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    font-size: 15px;
+
+    background: rgba(255,255,255,.15);
+    color: var(--font-color);
+    transition: .3s ease;
+} 
+
+#custom-login-reg-login-wrapper label[for="user_login"], label[for="user_pass"] {
+	display: none;
+}
+
+#custom-login-reg-login-wrapper input::placeholder {
+    color: rgba(255,255,255,.6);
+}
+
+#custom-login-reg-login-wrapper input:focus {
+    background: rgba(255,255,255,.22);
+    box-shadow: 0 0 0 3px rgba(255,255,255,.15);
+}
+
+#custom-login-reg-login-wrapper :is( .login-username, .login-password, .login-password-conf ) {
+	position: relative;
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    width: 100%;
+    max-width: 300px;
+}
+
+#custom-login-reg-login-wrapper :is( .login-password button, .login-password-conf button ) {
+    color: var(--font-color);
+    position: absolute;
+    right: 8px;
+    background: none;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    pointer-events: none;
+    font-size: 14px;
+    padding: 6px 8px;
+}
+
+#custom-login-reg-login-wrapper input[type="submit"] {
+    //width: 100%;
+    border: none;
+    padding: 14px 80px;
+    border-radius: 12px;
+    cursor: pointer;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #dfe9f3
+    );
+
+    color: #333;
+    font-weight: 700;
+    font-size: 15px;
+
+    transition: .3s ease;
+}
+
+#custom-login-reg-login-wrapper input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,.2);
+}
+
+.title_spacer {
+	border-top: 2px solid var(--font-color);
+  	margin: 40px 0;              
+}
+
+.custom-login-reg-login-error {
+	color:#ff8888;
+	margin-bottom: 12px;
+}
+
+.status-text, .status-text-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px; /* Space between the symbol and text */
+  float: left;
+}
+
+.status-text::before {
+  content: "\2713"; /* checkmark */
+  color: #00ff00;
+  border-radius: 50%;
+  flex-shrink: 0; 
+}
+
+.status-text-error::before {
+  content: "\2716"; /* X */
+  color: #ff0000;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.spinner {
+  display: inline-block;
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  vertical-align: middle;
+}
+
+.greenText { /* used to update error text div when successful ajax */
+  color:#00ff00;
+}
+
+
+.hidden {
+  display: none;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,53 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "custom-login-reg/user-login-reg",
+	"version": "0.1.0",
+	"title": "Custom User Login Reg",
+	"category": "widgets",
+    "icon": "lock",
+    "description": "Displays a front-end WordPress login form.",
+    "attributes": {
+		"title": {
+			"type": "string",
+			"default": "Login Form"
+		},
+		"fontColor": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"formColorOne": {
+			"type": "string",
+			"default": "#6a11cb"
+		},
+		"formColorTwo": {
+			"type": "string",
+			"default": "#2575fc"
+		},	
+		"errorColor": {
+			"type": "string",
+			"default": "#ff8888"
+		},		
+        "redirectUrl": {
+            "type": "string",
+            "default": "Home Page"
+        },
+		"lostpassUrl": {
+            "type": "number",
+            "default": -1
+        },
+        "buttonLabel": {
+            "type": "string",
+            "default": "Log In"
+        }
+    },
+    "supports": {
+        "html": false
+    },
+	"textdomain": "user-login-reg",
+	"render": "file:./render.php",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

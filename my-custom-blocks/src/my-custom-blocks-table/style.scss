@@ -1,0 +1,71 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-r2creations24-my-custom-blocks-table {
+	padding: 2px;
+  display: table;
+  align-items: center;
+  background-color: #21759b;
+  color: var(--text-color);
+  padding: 2px;
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.wp-block-r2creations24-my-custom-blocks-table tr {
+  width: 100%;
+  overflow-wrap: break-word;
+  background-color: rgb(197, 173, 64);
+  text-align: start;
+}
+
+.wp-block-r2creations24-my-custom-blocks-table tr.odd {
+  background-color: var(--odd-table-row-bg-color);
+  text-align: end;
+}
+
+.wp-block-r2creations24-my-custom-blocks-table tr.even {
+  background-color: var(--even-table-row-bg-color);
+  text-align: end;
+}
+
+.wp-block-r2creations24-my-custom-blocks-table tr.d {
+  background-color: var(--odd-table-row-bg-color);
+  text-align: end;
+}
+
+.wp-block-r2creations24-my-custom-blocks-table tr.n {
+  background-color: var(--even-table-row-bg-color);
+  text-align: end;
+}
+
+.wp-block-r2creations24-my-custom-blocks-table tr td:first-child {
+  text-align: center;
+}
+
+.wp-block-r2creations24-my-custom-blocks-table tr td {
+  padding: 15px 5px 20px 5px;
+  min-width: 1px;
+}
+
+.wp-block-r2creations24-my-custom-blocks-table tr.empty td {
+  padding: 25px 5px 25px 5px;
+  min-width: 1px;
+}
+
+.wp-block-r2creations24-my-custom-blocks-table tr.y td {
+  padding: 25px 5px 25px 5px;
+  min-width: 1px;
+}
+
+.wp-block-r2creations24-my-custom-blocks-table tr:hover {
+  box-shadow: 0px 1px 20px 2px rgba(155, 211, 221, 0.7098039216);
+  border: none;
+  position: relative;
+  transform: scaleX(1.05);
+}

@@ -1,0 +1,43 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "r2creations24/my-custom-blocks",
+	"version": "0.1.0",
+	"title": "My Custom Blocks",
+	"category": "widgets",
+	"icon": "smiley",
+	"description": "Custom blocks created by R2creations24.",
+	"example": {},
+	"attributes": {
+		"bgColor": {
+			"type": "string",
+			"default": "#219b8b"
+		},
+		"img": {
+	        "type": "array",
+	        "query": {
+				"url" : {
+					"type":"string",
+					"default":""
+				},
+				"id": {
+					"type":"string",
+					"default":""
+				},
+				"alt": {
+					"type":"string",
+					"default":""
+				}
+			}
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "my-custom-blocks",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

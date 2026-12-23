@@ -1,0 +1,48 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "r2creations24/my-custom-blocks-mypiechart",
+	"version": "0.1.0",
+	"title": "My Custom Blocks My Pie Chart",
+	"category": "widgets",
+	"icon": "smiley",
+	"description": "Custom blocks created by R2creations24.",
+	"example": {},
+	"attributes": {
+		"bgColor": {
+			"type": "string",
+			"default": "#219b8b"
+		},
+		"title": {
+			"type": "string",
+			"default": "My Pie Chart"
+		},
+		"list": {
+			"type": "array",
+			"default":[{"value":"100","text":"Sample 1","color": "#ff00ff"}, {"value":"100","text":"Sample 2","color": "#00ffff"}],
+			"query": {
+				"value":{
+					"type":"string",
+					"source": "text"
+				},
+				"text":{
+					"type":"string",
+					"source": "text"
+				},
+				"color":{
+					"type":"string",
+					"source": "text"
+				}
+			}
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"textdomain": "my-custom-blocks-mypiechart",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"render": "file:./render.php",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

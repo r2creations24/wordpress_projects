@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "custom-login-reg/custom-lost-pass",
+	"version": "0.1.0",
+	"title": "Custom Lost Pass",
+	"category": "widgets",
+	"icon": "lock",
+	"description": "Displays a front-end WordPress password reset form.",
+    "attributes": {
+		"showAsPassReset": {
+			"type": "boolean",
+			"default": false
+		},
+		"emailTitle": {
+			"type": "string",
+			"default": "Reset Password Form"
+		},
+		"passTitle": {
+			"type": "string",
+			"default": "Reset Password Form"
+		},
+		"emailMessage": {
+			"type": "string",
+			"default": ""
+		},
+		"confirmMessage": {
+			"type": "string",
+			"default": ""
+		},
+		"fontColor": {
+			"type": "string",
+			"default": "#ffffff"
+		},
+		"formColorOne": {
+			"type": "string",
+			"default": "#6a11cb"
+		},
+		"formColorTwo": {
+			"type": "string",
+			"default": "#2575fc"
+		},	
+		"errorColor": {
+			"type": "string",
+			"default": "#ff8888"
+		},		
+        "buttonLabel": {
+            "type": "string",
+            "default": "Reset Password"
+        }
+    },
+	"supports": {
+		"html": false
+	},
+	"textdomain": "custom-lost-pass",
+	"render": "file:./render.php",
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js"
+}

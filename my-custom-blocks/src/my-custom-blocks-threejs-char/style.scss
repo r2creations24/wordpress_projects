@@ -1,0 +1,48 @@
+/**
+ * The following styles get applied both on the front of your site
+ * and in the editor.
+ *
+ * Replace them with your own styles or remove the file completely.
+ */
+
+.wp-block-r2creations24-my-custom-blocks-threejs-char {
+	background-color: var(--bg-color);
+	color: #fff;
+	padding: 2px;
+    display: block;
+    margin: auto;
+    align-items: center;
+}
+
+ .wp-block-r2creations24-my-custom-blocks-threejs-char #threejs_example {
+	width: 90%;
+    margin: auto;
+    display: grid;
+    align-content: center;
+    margin: auto;
+}
+
+.wp-block-r2creations24-my-custom-blocks-threejs-char input[type="range"] {
+	width: 50%;
+	justify-self: center;
+	display: block;
+	margin: auto;
+	margin-bottom: 5px;
+}
+
+.wp-block-r2creations24-my-custom-blocks-threejs-char #threejs_example > p {
+	justify-self: center;
+    text-align: center;
+}
+
+.wp-block-r2creations24-my-custom-blocks-threejs-char #threejs_canvas {
+	aspect-ratio: 1/1;
+	display: block;
+	margin: auto;
+	padding: 10px;
+}
+
+.wp-block-r2creations24-my-custom-blocks-threejs-char .colors, #animations {
+	text-align: center;
+	padding-bottom: 5px;
+}
