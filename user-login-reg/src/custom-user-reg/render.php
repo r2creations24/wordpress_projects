@@ -179,7 +179,7 @@ $button_label       = ! empty( $attributes['buttonLabel'] ) ? sanitize_text_fiel
                              <input type="hidden" id="verify_reg" value="<?php echo isset($_GET['verify_reg']) ? $_GET['verify_reg'] : ""?>" />
             </div>
             <?php else:
-                wp_redirect(home_url()); ?>
+                if(empty($_GET)) wp_redirect(home_url()); ?>
                     
         <?php endif;?>
     <?php endif;?>
