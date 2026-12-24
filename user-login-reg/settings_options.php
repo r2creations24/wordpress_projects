@@ -78,12 +78,16 @@ define( 'MSP_OPTION_NAME', 'msp_options' );
  */
 add_action( 'admin_menu', 'msp_add_settings_page' );
 function msp_add_settings_page() {
+/*     $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path fill="black" d="M2,2 L8,2 L2,5 L8,5 L2,8 L8,8"/></svg>';
+    $icon_uri = 'data:image/svg+xml;base64,' . base64_encode( $svg ); */
+
 	add_menu_page(
-		__( 'My Plugin Settings', 'user-login-reg' ),
-		__( 'My Plugin', 'user-login-reg' ),
+		__( 'User Login Registration', 'user-login-reg' ),
+		__( 'User Login Reg', 'user-login-reg' ),
 		'manage_options',
 		MSP_PAGE_SLUG,
-		'msp_render_settings_page'
+		'msp_render_settings_page',
+        'dashicons-admin-settings'//$icon_uri
 	);
 }
 
