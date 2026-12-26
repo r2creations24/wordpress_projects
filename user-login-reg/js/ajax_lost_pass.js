@@ -106,6 +106,9 @@ jQuery(document).ready(function($) {
                                     if (data.redirect && data.redirect.length > 0) {
                                         window.location.href = data.redirect;
                                     }
+                                    if(action = 'custom_ajax_lp_test'){
+                                        $('form #user_login').val("");
+                                    }
                                 }
                                 removeSpinner(data.message);
                                 console.log(data);
