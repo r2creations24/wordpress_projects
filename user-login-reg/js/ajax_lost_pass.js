@@ -17,34 +17,40 @@ jQuery(document).ready(function($) {
             }
 
             var post_id = $('#loginform').data('post-id');
-            
-            var ajaxUrl = ajaxLoginObject.ajaxurl;
-                $.ajax({
-                    type: 'POST',
-                    dataType: 'JSON',
-                    url: ajaxUrl,
-                    data: {
-                        'action': 'custom_ajax_lp_test', //calls wp_ajax_nopriv_custom_ajax_lp_test
-                        'user': user,
-                        'security': ajaxLoginObject.requestnonce,
-                        'post_id': post_id
-                    },
-                    success: function(data){
-                        if(data.success){
-                            $(".custom-login-reg-login-error").addClass("greenText");
+            grecaptcha.ready(() => {
+            grecaptcha.execute(ajaxLoginObject.recaptchav3, { action: 'lp_request' }).then((token) => { 
+
+                var ajaxUrl = ajaxLoginObject.ajaxurl;
+                    $.ajax({
+                        type: 'POST',
+                        dataType: 'JSON',
+                        url: ajaxUrl,
+                        data: {
+                            'action': 'custom_ajax_lp_test', //calls wp_ajax_nopriv_custom_ajax_lp_test
+                            'user': user,
+                            'security': ajaxLoginObject.requestnonce,
+                            'recaptcha_token': token,
+                            'post_id': post_id
+                        },
+                        success: function(data){
+                            if(data.success){
+                                $(".custom-login-reg-login-error").addClass("greenText");
+                            }
+                            removeSpinner(data.message);
+                            console.log(data);
+                        },
+                        failure: function(data){
+                            removeSpinner("Invalid username. Please try again.");
+                            console.log("Failed...");
+                        },
+                        error: function(data){
+                            removeSpinner("Invalid Form Data.");
+                            console.log("Error...");
                         }
-                        removeSpinner(data.message);
-                        console.log(data);
-                    },
-                    failure: function(data){
-                        removeSpinner("Invalid username. Please try again.");
-                        console.log("Failed...");
-                    },
-                    error: function(data){
-                        removeSpinner("Invalid Form Data.");
-                        console.log("Error...");
-                    }
-                });
+                    });
+
+                }).catch((err) => console.error('Login error:', err));
+            });
         } else {
             showSpinner();
 
@@ -62,35 +68,39 @@ jQuery(document).ready(function($) {
             var post_id = $('#loginform').data('post-id');
 
             var ajaxUrl = ajaxLoginObject.ajaxurl;
+            grecaptcha.ready(() => {
+            grecaptcha.execute(ajaxLoginObject.recaptchav3, { action: 'lp_reset' }).then((token) => { 
 
-            $.ajax({
-                    type: 'POST',
-                    dataType: 'JSON',
-                    url: ajaxUrl,
-                    data: {
-                        'action': 'custom_ajax_lp_reset_test', //calls wp_ajax_nopriv_custom_ajax_lp_reset_test
-                        'key': key,
-                        'security': ajaxLoginObject.resetnonce,
-                        'login': login,
-                        'pass1': pwd,
-                        'pass2': pwdConf,
-                        'post_id': post_id
-                    },
-                    success: function(data){
-                        removeSpinner(data.message);
-                        if (data.success && data.redirect && data.redirect.length > 0) {
-                            $(".custom-login-reg-login-error").addClass("greenText");
-                             window.location.href = data.redirect;
+                $.ajax({
+                        type: 'POST',
+                        dataType: 'JSON',
+                        url: ajaxUrl,
+                        data: {
+                            'action': 'custom_ajax_lp_reset_test', //calls wp_ajax_nopriv_custom_ajax_lp_reset_test
+                            'key': key,
+                            'security': ajaxLoginObject.resetnonce,
+                            'recaptcha_token': token,
+                            'login': login,
+                            'pass1': pwd,
+                            'pass2': pwdConf,
+                            'post_id': post_id
+                        },
+                        success: function(data){
+                            removeSpinner(data.message);
+                            if (data.success && data.redirect && data.redirect.length > 0) {
+                                $(".custom-login-reg-login-error").addClass("greenText");
+                                window.location.href = data.redirect;
+                            }
+                        },
+                        failure: function(data){
+                            removeSpinner("Invalid user data. Please try again.");
+                        },
+                        error: function(data){
+                            removeSpinner(data.message);
                         }
-                    },
-                    failure: function(data){
-                        removeSpinner("Invalid user data. Please try again.");
-                    },
-                    error: function(data){
-                        removeSpinner(data.message);
-                    }
+                    });
+                }).catch((err) => console.error('Login error:', err));
             });
-  
             return;
         }
     });

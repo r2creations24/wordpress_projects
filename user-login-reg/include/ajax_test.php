@@ -7,6 +7,8 @@ function handle_ajax_login(){
 
     check_ajax_referer( 'ajax-login-nonce', 'security' );
     
+    processReCaptcha('login');
+
     $transient_key = custom_get_login_transient_key();
 
     validateLoginAttempts($transient_key);    
@@ -58,6 +60,38 @@ function handle_ajax_login(){
 
 
 
+}
+
+function processReCaptcha($action){
+    $options = get_option(MSP_OPTION_NAME);
+    if(!isset($options['recaptchav3_enabled']) && !$options['recaptchav3_enabled']) wp_send_json( array( 'message' => 'reCAPTCHA not enabled.' ) );
+
+    $token      = isset( $_POST['recaptcha_token'] ) ? sanitize_text_field( wp_unslash( $_POST['recaptcha_token'] ) ) : '';
+    $secret_key = $options['recaptchav3_secret_key'];
+
+    if ( empty( $token ) ) {
+        wp_send_json( array( 'message' => 'reCAPTCHA token missing.' ) );
+    }
+
+    // Verify token with Google
+    $verify = wp_remote_post( 'https://www.google.com/recaptcha/api/siteverify', array(
+        'body' => array(
+            'secret'   => $secret_key,
+            'response' => $token,
+            'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
+        ),
+    ) );
+
+    if ( is_wp_error( $verify ) ) {
+        wp_send_json( array( 'message' => 'Could not connect to reCAPTCHA server.' ) );
+    }
+
+    $result = json_decode( wp_remote_retrieve_body( $verify ), true );
+
+    // Check success, action name, and bot score threshold
+    if ( empty( $result['success'] ) || ( $result['action'] ?? '' ) !== $action || ( $result['score'] ?? 0 ) < 0.5 ) {
+        wp_send_json( array( 'message' => 'Security check failed. Please try again.' ) );
+    }
 }
 
 function validateLoginAttempts($transient_key){

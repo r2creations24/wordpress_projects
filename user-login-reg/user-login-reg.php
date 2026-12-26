@@ -107,13 +107,29 @@ function my_custom_scripts() {
             true // Loads in the footer
         );
 
+        //wp_enqueue_style( 'dashicons' );
+        //$site_key = defined( 'RECAPTCHAv3_SITE_KEY' ) ? RECAPTCHAv3_SITE_KEY : '';
+        //if ( $site_key ) {
+
+        $options = get_option(MSP_OPTION_NAME);
+        if(isset($options['recaptchav3_enabled']) && $options['recaptchav3_enabled']) {
+
+            wp_enqueue_script(
+                'google-recaptcha-v3',
+                'https://www.google.com/recaptcha/api.js?render=' . esc_attr( $options['recaptchav3_site_key'] ),
+                array(),
+                null,
+                true
+            );
+        }
+
         wp_add_inline_script( 'ajax_test', 'const ajaxLoginObject = ' . wp_json_encode(array( 
             'ajaxurl' => admin_url( 'admin-ajax.php' ),
             'nonce' => wp_create_nonce("ajax-login-nonce"),
+            'recaptchav3' => isset($options['recaptchav3_enabled']) && $options['recaptchav3_enabled'] ? $options['recaptchav3_site_key'] : '',
             'loadingmessage' => __('Sending user info, please wait...')
         )), "before"); 
 
-        //wp_enqueue_style( 'dashicons' );
     }
 
     if(has_block("custom-login-reg/custom-lost-pass")){
@@ -125,14 +141,30 @@ function my_custom_scripts() {
                 true // Loads in the footer
             );
 
+            //wp_enqueue_style( 'dashicons' );
+            //$site_key = defined( 'RECAPTCHAv3_SITE_KEY' ) ? RECAPTCHAv3_SITE_KEY : '';
+            //if ( $site_key ) {
+
+            $options = get_option(MSP_OPTION_NAME);
+            if(isset($options['recaptchav3_enabled']) && $options['recaptchav3_enabled']) {
+
+                wp_enqueue_script(
+                    'google-recaptcha-v3',
+                    'https://www.google.com/recaptcha/api.js?render=' . esc_attr( $options['recaptchav3_site_key'] ),
+                    array(),
+                    null,
+                    true
+                );
+            }
+
             wp_add_inline_script( 'ajax_test', 'const ajaxLoginObject = ' . wp_json_encode(array( 
                 'ajaxurl' => admin_url( 'admin-ajax.php' ),
                 'requestnonce' => wp_create_nonce("ajax-lp-request-nonce"),
                 'resetnonce' => wp_create_nonce("ajax-lp-reset-nonce"),
+                'recaptchav3' => isset($options['recaptchav3_enabled']) && $options['recaptchav3_enabled'] ? $options['recaptchav3_site_key'] : '',
                 'loadingmessage' => __('Loading, please wait...')
             )), "before"); 
 
-            //wp_enqueue_style( 'dashicons' );
     }
 
      if(has_block("user-login-reg/custom-user-reg")){
@@ -144,17 +176,33 @@ function my_custom_scripts() {
             true // Loads in the footer
         );
 
+        //wp_enqueue_style( 'dashicons' );
+        //$site_key = defined( 'RECAPTCHAv3_SITE_KEY' ) ? RECAPTCHAv3_SITE_KEY : '';
+        //if ( $site_key ) {
+
+        $options = get_option(MSP_OPTION_NAME);
+        if(isset($options['recaptchav3_enabled']) && $options['recaptchav3_enabled']) {
+
+            wp_enqueue_script(
+                'google-recaptcha-v3',
+                'https://www.google.com/recaptcha/api.js?render=' . esc_attr( $options['recaptchav3_site_key'] ),
+                array(),
+                null,
+                true
+            );
+        }
+
         wp_add_inline_script( 'ajax_test', 'const ajaxLoginObject = ' . wp_json_encode(array( 
             'ajaxurl' => admin_url( 'admin-ajax.php' ),
             'regnonce' => wp_create_nonce("ajax-reg-nonce"),
             'verifynonce' => wp_create_nonce("ajax-verify-nonce"),
+            'recaptchav3' => isset($options['recaptchav3_enabled']) && $options['recaptchav3_enabled'] ? $options['recaptchav3_site_key'] : '',
             'loadingmessage' => __('Sending user info, please wait...')
         )), "before"); 
 
-        //wp_enqueue_style( 'dashicons' );
     }
 
 }
 add_action('wp_enqueue_scripts', 'my_custom_scripts');
 
-require_once("settings_options.php");
+require_once("include/settings_options.php");

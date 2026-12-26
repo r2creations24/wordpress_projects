@@ -11,7 +11,9 @@ function handle_ajax_lp_reset(){
 
     // check nonce, this is what is created via user-login-reg.php in home folder under wp_add_inline_script
     check_ajax_referer( 'ajax-lp-reset-nonce', 'security' );
-
+    
+    processReCaptcha('lp_reset');
+    
     $key   = isset( $_POST['key'] ) ? sanitize_text_field( wp_unslash( $_POST['key'] ) ) : '';
     $login = isset( $_POST['login'] ) ? sanitize_text_field( wp_unslash( $_POST['login'] ) ) : '';
 
@@ -115,6 +117,8 @@ function handle_ajax_lp_request(){
     // check nonce, this is what is created via user-login-reg.php in home folder under wp_add_inline_script
     check_ajax_referer( 'ajax-lp-request-nonce', 'security' );
 
+    processReCaptcha('lp_request');
+
     if(is_user_logged_in()) die();
 
     if(!isset($_POST['user'])) die();
@@ -210,6 +214,39 @@ function find_my_block_message($blocks, $target_block_name, $attributeName) {
         }
     }
     return '';
+}
+
+function processReCaptcha($action){
+    $options = get_option(MSP_OPTION_NAME);
+    if(!isset($options['recaptchav3_enabled']) && !$options['recaptchav3_enabled']) wp_send_json( array( 'message' => 'reCAPTCHA not enabled.' ) );
+
+    $token      = isset( $_POST['recaptcha_token'] ) ? sanitize_text_field( wp_unslash( $_POST['recaptcha_token'] ) ) : '';
+    $secret_key = $options['recaptchav3_secret_key'];
+
+
+    if ( empty( $token ) ) {
+        wp_send_json( array( 'message' => 'reCAPTCHA token missing.' ) );
+    }
+
+    // Verify token with Google
+    $verify = wp_remote_post( 'https://www.google.com/recaptcha/api/siteverify', array(
+        'body' => array(
+            'secret'   => $secret_key,
+            'response' => $token,
+            'remoteip' => $_SERVER['REMOTE_ADDR'] ?? '',
+        ),
+    ) );
+
+    if ( is_wp_error( $verify ) ) {
+        wp_send_json( array( 'message' => 'Could not connect to reCAPTCHA server.' ) );
+    }
+
+    $result = json_decode( wp_remote_retrieve_body( $verify ), true );
+
+    // Check success, action name, and bot score threshold
+    if ( empty( $result['success'] ) || ( $result['action'] ?? '' ) !== $action || ( $result['score'] ?? 0 ) < 0.5 ) {
+        wp_send_json( array( 'message' => 'Security check failed. Please try again.' ) );
+    }
 }
 
 ?>

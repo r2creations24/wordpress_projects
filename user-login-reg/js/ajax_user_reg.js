@@ -5,37 +5,42 @@ jQuery(document).ready(function($) {
         if(isVerifyReg){
             showSpinner();
             var verifyReg = $('#verify_reg').val();
+            grecaptcha.ready(() => {
+                grecaptcha.execute(ajaxLoginObject.recaptchav3, { action: 'verify_reg' }).then((token) => { 
 
-            var ajaxUrl = ajaxLoginObject.ajaxurl;
-                $.ajax({
-                    type: 'POST',
-                    dataType: 'JSON',
-                    url: ajaxUrl,
-                    data: {
-                        'action': 'custom_ajax_user_reg_verif', //calls wp_ajax_nopriv_custom_ajax_user_reg_verif
-                        'security': ajaxLoginObject.verifynonce,
-                        'verify_reg': verifyReg
-                    },
-                    success: function(data){
-                        if(data.success){
-                            $(".custom-login-reg-login-error").addClass("greenText");
-                        }
-                        if(data.loggedin){
-                            window.location.href = data.redirect;
-                        }
-                        removeSpinner(data.message);
-                        console.log(data.message);
+                var ajaxUrl = ajaxLoginObject.ajaxurl;
+                    $.ajax({
+                        type: 'POST',
+                        dataType: 'JSON',
+                        url: ajaxUrl,
+                        data: {
+                            'action': 'custom_ajax_user_reg_verif', //calls wp_ajax_nopriv_custom_ajax_user_reg_verif
+                            'security': ajaxLoginObject.verifynonce,
+                            'recaptcha_token': token,
+                            'verify_reg': verifyReg
+                        },
+                        success: function(data){
+                            if(data.success){
+                                $(".custom-login-reg-login-error").addClass("greenText");
+                            }
+                            if(data.loggedin){
+                                window.location.href = data.redirect;
+                            }
+                            removeSpinner(data.message);
+                            console.log(data.message);
 
-                    },
-                    failure: function(data){
-                        removeSpinner("Invalid username. Please try again.");
-                        console.log("Failed...");
-                    },
-                    error: function(data){
-                        removeSpinner("Form Data Invalid.");
-                        console.log("Error...");
-                    }
-                });
+                        },
+                        failure: function(data){
+                            removeSpinner("Invalid username. Please try again.");
+                            console.log("Failed...");
+                        },
+                        error: function(data){
+                            removeSpinner("Form Data Invalid.");
+                            console.log("Error...");
+                        }
+                    });
+                }).catch((err) => console.error('Login error:', err));
+            });
         } 
     //$(".custom-login-reg-login-error").append("Invalid username or password. Please try again.");
 
@@ -69,38 +74,46 @@ jQuery(document).ready(function($) {
             post_id = $('#regform').data('post-id');
             
             if(post_id === "" || post_id <= 0){ removeSpinner("Invalid form data.");   return; }
+            grecaptcha.ready(() => {
+                grecaptcha.execute(ajaxLoginObject.recaptchav3, { action: 'reg' }).then((token) => { 
 
-            var ajaxUrl = ajaxLoginObject.ajaxurl;
-                $.ajax({
-                    type: 'POST',
-                    dataType: 'JSON',
-                    url: ajaxUrl,
-                    data: {
-                        'action': 'custom_ajax_user_reg', //calls wp_ajax_nopriv_custom_ajax_user_reg
-                        'user': user,
-                        'email': email,
-                        'security': ajaxLoginObject.regnonce,
-                        'pass1': pwd,
-                        'pass2': pwdConf,
-                        'post_id': post_id
-                    },
-                    success: function(data){
-                        if(data.success){
-                            $(".custom-login-reg-login-error").addClass("greenText");
+                var ajaxUrl = ajaxLoginObject.ajaxurl;
+                    $.ajax({
+                        type: 'POST',
+                        dataType: 'JSON',
+                        url: ajaxUrl,
+                        data: {
+                            'action': 'custom_ajax_user_reg', //calls wp_ajax_nopriv_custom_ajax_user_reg
+                            'user': user,
+                            'email': email,
+                            'security': ajaxLoginObject.regnonce,
+                            'recaptcha_token': token,
+                            'pass1': pwd,
+                            'pass2': pwdConf,
+                            'post_id': post_id
+                        },
+                        success: function(data){
+                            if(data.success){
+                                $(".custom-login-reg-login-error").addClass("greenText");
+                                $('form #user_email').val("");
+                                $('form #user_login').val("");
+                                $('form #user_pass').val("");
+                                $('form #user_pass_conf').val("");
+                            }
+                            removeSpinner(data.message);
+                            console.log(data.message);
+                        },
+                        failure: function(data){
+                            removeSpinner("Invalid username. Please try again.");
+                            console.log("Failed...");
+                        },
+                        error: function(data){
+                            removeSpinner("Form Data Invalid.");
+                            console.log("Error...");
                         }
-                        removeSpinner(data.message);
-                        console.log(data.message);
-                    },
-                    failure: function(data){
-                        removeSpinner("Invalid username. Please try again.");
-                        console.log("Failed...");
-                    },
-                    error: function(data){
-                        removeSpinner("Form Data Invalid.");
-                        console.log("Error...");
-                    }
-                });
-
+                    });
+                }).catch((err) => console.error('Login error:', err));
+            });
     });
 
     function showSpinner(){

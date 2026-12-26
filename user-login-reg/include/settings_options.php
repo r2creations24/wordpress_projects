@@ -1,15 +1,5 @@
 <?php
 
-define( 'SMTP_HOST', 'mail.server.com' );
-define( 'SMTP_AUTH', true );
-define( 'SMTP_PORT', 587 ); // Use 587 for TLS or 465 for SSL
-define( 'SMTP_SECURE', 'tls' ); // 'tls' or 'ssl'
-define( 'SMTP_USERNAME', 'user@server.com' );
-define( 'SMTP_PASSWORD', 'password' );
-define( 'SMTP_FROM', 'user@server.com' );
-define( 'SMTP_FROMNAME', 'Site Name' );
-
-
 add_action( 'phpmailer_init', 'my_plugin_configure_smtp');
 function my_plugin_configure_smtp( $phpmailer ) {
     $options = get_option(MSP_OPTION_NAME);
@@ -70,7 +60,8 @@ function custom_wp_mail_from_name( $original_email_from ) {
 //-------------------------------------------START SETTINGS PAGE
 
 define( 'MSP_OPTION_GROUP', 'msp_settings_group' );
-define( 'MSP_PAGE_SLUG', 'msp-settings' );
+define( 'MSP_RECAPTCHA_GROUP', 'msp_recaptcha_group' );
+define( 'MSP_PAGE_SLUG', 'user-login-reg-settings' );
 define( 'MSP_OPTION_NAME', 'msp_options' );
 
 /**
@@ -103,11 +94,14 @@ function msp_register_settings() {
 			'type'              => 'array',
 			'sanitize_callback' => 'msp_sanitize_options',
 			'default'           => array(
+                'alternate_email_enabled' => 0,
 				'host' => '',                
 				'from_name' => '',
 				'from_email' => '',
                 'email_pass' => '',
-                'alternate_email_enabled' => 0
+                'recaptchav3_enabled' => 0,
+                'recaptchav3_site_key' => '',
+                'recaptchav3_secret_key' => ''
 			),
 		)
 	);
@@ -117,6 +111,14 @@ function msp_register_settings() {
 		__( 'Email Settings', 'user-login-reg' ),
 		'msp_render_section_description',
 		MSP_PAGE_SLUG
+	);
+
+ 	add_settings_field(
+		'msp_alternate_email_enabled',
+		__( 'Enable Alternate Email', 'user-login-reg' ),
+		'msp_render_alternate_email_enabled_field',
+		MSP_PAGE_SLUG,
+		'msp_general_section'
 	);
 
     add_settings_field(
@@ -151,13 +153,82 @@ function msp_register_settings() {
 		'msp_general_section'
 	);
 
- 	add_settings_field(
-		'msp_alternate_email_enabled',
-		__( 'Enable Alternate Email', 'user-login-reg' ),
-		'msp_render_alternate_email_enabled_field',
-		MSP_PAGE_SLUG,
-		'msp_general_section'
+    add_settings_section(
+		'msp_recaptcha_section',
+		__( 'ReCaptcha v3 Settings', 'user-login-reg' ),
+		'msp_render_recaptcha_description',
+		MSP_PAGE_SLUG
 	);
+
+ 	add_settings_field(
+		'msp_recaptchav3_enabled',
+		__( 'Enable Google ReCaptcha v3', 'user-login-reg' ),
+		'msp_render_recaptchav3_enabled_field',
+		MSP_PAGE_SLUG,
+		'msp_recaptcha_section'
+	);    
+
+    add_settings_field(
+		'msp_recaptchav3_site_key',
+		__( 'Google ReCaptcha v3 Site Key', 'user-login-reg' ),
+		'msp_render_recaptchav3_site_key_field',
+		MSP_PAGE_SLUG,
+		'msp_recaptcha_section'
+	);
+
+    add_settings_field(
+		'msp_recaptchav3_secret_key',
+		__( 'Google ReCaptcha v3 Secret Key', 'user-login-reg' ),
+		'msp_render_recaptchav3_secret_key_field',
+		MSP_PAGE_SLUG,
+		'msp_recaptcha_section'
+	);
+
+    register_setting(
+		MSP_RECAPTCHA_GROUP,
+		MSP_OPTION_NAME,
+		array(
+			'type'              => 'array',
+			'sanitize_callback' => 'msp_sanitize_options',
+			'default'           => array(
+                'recaptchav3_enabled' => 0,
+                'recaptchav3_site_key' => '',
+                'recaptchav3_secret_key' => ''
+			),
+		)
+	);
+
+    add_settings_section(
+		'msp_recaptcha_section',
+		__( 'ReCaptcha v3 Settings', 'user-login-reg' ),
+		'msp_render_recaptcha_description',
+		MSP_PAGE_SLUG
+	);
+
+ 	add_settings_field(
+		'msp_recaptchav3_enabled',
+		__( 'Enable Google ReCaptcha v3', 'user-login-reg' ),
+		'msp_render_recaptchav3_enabled_field',
+		MSP_PAGE_SLUG,
+		'msp_recaptcha_section'
+	);    
+
+    add_settings_field(
+		'msp_recaptchav3_site_key',
+		__( 'Google ReCaptcha v3 Site Key', 'user-login-reg' ),
+		'msp_render_recaptchav3_site_key_field',
+		MSP_PAGE_SLUG,
+		'msp_recaptcha_section'
+	);
+
+    add_settings_field(
+		'msp_recaptchav3_secret_key',
+		__( 'Google ReCaptcha v3 Secret Key', 'user-login-reg' ),
+		'msp_render_recaptchav3_secret_key_field',
+		MSP_PAGE_SLUG,
+		'msp_recaptcha_section'
+	);
+
 }
 
 function msp_sanitize_options( $input ) {
@@ -169,6 +240,9 @@ function msp_sanitize_options( $input ) {
 		'from_email' => isset( $input['from_email'] ) ? sanitize_text_field( $input['from_email'] ) : '',
         'email_pass' => isset( $input['email_pass'] ) ? wp_unslash( $input['email_pass'] ) : '',
         'alternate_email_enabled' => ! empty( $input['alternate_email_enabled'] ) ? 1 : 0,
+        'recaptchav3_enabled' => ! empty( $input['recaptchav3_enabled'] ) ? 1 : 0,
+        'recaptchav3_site_key' => isset( $input['recaptchav3_site_key'] ) ? sanitize_text_field( $input['recaptchav3_site_key'] ) : '',
+        'recaptchav3_secret_key' => isset( $input['recaptchav3_secret_key'] ) ? sanitize_text_field( $input['recaptchav3_secret_key'] ) : '',
 	);
 }
 
@@ -176,10 +250,24 @@ function msp_render_section_description() {
 	echo '<p>' . esc_html__( 'Configure your plugin options below.', 'user-login-reg' ) . '</p>';
 }
 
+function msp_render_recaptcha_description() {
+	echo '<p>' . esc_html__( 'Configure your Google ReCaptcha v3 options below.', 'user-login-reg' ) . '</p>';
+}
+
+ function msp_render_alternate_email_enabled_field() {
+	$options = get_option( MSP_OPTION_NAME, array() );
+	$checked = ! empty( $options['alternate_email_enabled'] ) ? 1 : 0;
+	printf(
+		'<label><input type="checkbox" id="msp_alternate_email_enabled" name="%s[alternate_email_enabled]" value="1" %s /> %s</label>',
+		esc_attr( MSP_OPTION_NAME ),
+		checked( 1, $checked, false ),
+		esc_html__( 'Turn on this feature', 'user-login-reg' )
+	);
+}
+
 function msp_render_host_field() {
 	$options = get_option( MSP_OPTION_NAME, array() );
 	$value   = isset( $options['host'] ) ? $options['host'] : '';
-    //if(isset($options['alternate_email_enabled']) && $options['alternate_email_enabled'])
 	printf(
 		'<input type="text" id="msp_host" name="%s[host]" value="%s" class="regular-text" />',
 		esc_attr( MSP_OPTION_NAME ),
@@ -190,7 +278,6 @@ function msp_render_host_field() {
 function msp_render_from_name_field() {
 	$options = get_option( MSP_OPTION_NAME, array() );
 	$value   = isset( $options['from_name'] ) ? $options['from_name'] : '';
-    //if(isset($options['alternate_email_enabled']) && $options['alternate_email_enabled'])
 	printf(
 		'<input type="text" id="msp_from_name" name="%s[from_name]" value="%s" class="regular-text" />',
 		esc_attr( MSP_OPTION_NAME ),
@@ -218,14 +305,34 @@ function msp_render_email_pass_field() {
 	);
 }
 
- function msp_render_alternate_email_enabled_field() {
+ function msp_render_recaptchav3_enabled_field() {
 	$options = get_option( MSP_OPTION_NAME, array() );
-	$checked = ! empty( $options['alternate_email_enabled'] ) ? 1 : 0;
+	$checked = ! empty( $options['recaptchav3_enabled'] ) ? 1 : 0;
 	printf(
-		'<label><input type="checkbox" id="msp_alternate_email_enabled" name="%s[alternate_email_enabled]" value="1" %s /> %s</label>',
+		'<label><input type="checkbox" id="msp_recaptchav3_enabled" name="%s[recaptchav3_enabled]" value="1" %s /> %s</label>',
 		esc_attr( MSP_OPTION_NAME ),
 		checked( 1, $checked, false ),
 		esc_html__( 'Turn on this feature', 'user-login-reg' )
+	);
+}
+
+function msp_render_recaptchav3_site_key_field() {
+	$options = get_option( MSP_OPTION_NAME, array() );
+	$value   = isset( $options['recaptchav3_site_key'] ) ? $options['recaptchav3_site_key'] : '';
+	printf(
+		'<input type="text" id="msp_recaptchav3_site_key" name="%s[recaptchav3_site_key]" value="%s" class="regular-text" />',
+		esc_attr( MSP_OPTION_NAME ),
+		esc_attr( $value )
+	);
+}
+
+function msp_render_recaptchav3_secret_key_field() {
+	$options = get_option( MSP_OPTION_NAME, array() );
+	$value   = isset( $options['recaptchav3_secret_key'] ) ? $options['recaptchav3_secret_key'] : '';
+	printf(
+		'<input type="text" id="msp_recaptchav3_secret_key" name="%s[recaptchav3_secret_key]" value="%s" class="regular-text" />',
+		esc_attr( MSP_OPTION_NAME ),
+		esc_attr( $value )
 	);
 }
 
@@ -352,6 +459,9 @@ function my_plugin_ajax_save_handler() {
         'from_email'        => isset( $raw_options['from_email'] ) ? sanitize_text_field( $raw_options['from_email'] ) : '',
         'email_pass'        => isset( $raw_options['email_pass'] ) ? wp_unslash( $raw_options['email_pass'] ) : '',
         'alternate_email_enabled' => isset( $raw_options['alternate_email_enabled'] ) ? 1 : 0,
+        'recaptchav3_enabled' => isset( $raw_options['recaptchav3_enabled'] ) ? 1 : 0,
+        'recaptchav3_site_key'        => isset( $raw_options['recaptchav3_site_key'] ) ? sanitize_text_field( $raw_options['recaptchav3_site_key'] ) : '',
+        'recaptchav3_secret_key'        => isset( $raw_options['recaptchav3_secret_key'] ) ? sanitize_text_field( $raw_options['recaptchav3_secret_key'] ) : '',
     );
 
     $new_options = get_option(MSP_OPTION_NAME);
@@ -363,12 +473,13 @@ function my_plugin_ajax_save_handler() {
     // Save to wp_options
     $action = update_option( MSP_OPTION_NAME, $sanitized );
 
-/*      $subject = __( 'Testing Plugin Settings', 'user-login-reg' );
+/*  $subject = __( 'Testing Plugin Settings', 'user-login-reg' );
 
     $message = __( 'Testing new settings page options.', 'user-login-reg');
 
-    wp_mail( "test_user@server.com", $subject, $message ); */
- 
+    wp_mail( "", $subject, $message );
+
+  */
     if($action){
         wp_send_json_success( array( 'message' => 'Settings saved successfully.' ) );
     } else {
