@@ -25,32 +25,43 @@ jQuery(document).ready(function($) {
             //console.log("Testing submit event..." + redirect + " " + " - " + security + " - " + ajaxUrl);
 
         if (typeof grecaptcha === 'undefined') { // check if recaptcha script is loaded
-            submitAjax(ajaxUrl, user, pwd, redirect, remember, "");
+                var formData = {
+                    'action': 'custom_ajax_test', //calls wp_ajax_nopriv_custom_ajax_test
+                    'user': user,
+                    'pwd': pwd,
+                    'redirectUrl': redirect,
+                    'remember': remember,
+                    'security': ajaxLoginObject.nonce,
+                    'recaptcha_token': ""
+                };
+                submitAjax(ajaxUrl, formData);
         } else {
 
         grecaptcha.ready(() => {
             grecaptcha.execute(ajaxLoginObject.recaptchav3, { action: 'login' }).then((token) => { 
-                    submitAjax(ajaxUrl, user, pwd, redirect, remember, token);
+                    var formData = {
+                        'action': 'custom_ajax_test', //calls wp_ajax_nopriv_custom_ajax_test
+                        'user': user,
+                        'pwd': pwd,
+                        'redirectUrl': redirect,
+                        'remember': remember,
+                        'security': ajaxLoginObject.nonce,
+                        'recaptcha_token': token
+                    };
+                    submitAjax(ajaxUrl, formData);
 
                 }).catch((err) => console.error('Login error:', err));
             });
         }
     });
 
-    function submitAjax(ajaxUrl, user, pwd, redirect, remember, token){
+    function submitAjax(ajaxUrl, formData){
+
                     $.ajax({
                         type: 'POST',
                         dataType: 'JSON',
                         url: ajaxUrl,
-                        data: {
-                            'action': 'custom_ajax_test', //calls wp_ajax_nopriv_custom_ajax_test
-                            'user': user,
-                            'pwd': pwd,
-                            'redirectUrl': redirect,
-                            'remember': remember,
-                            'security': ajaxLoginObject.nonce,
-                            'recaptcha_token': token
-                        },
+                        data: formData,
                         success: function(data){
                             console.log(data.loggedin);
                             if(data.loggedin){

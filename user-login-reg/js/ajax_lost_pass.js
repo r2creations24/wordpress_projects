@@ -19,13 +19,26 @@ jQuery(document).ready(function($) {
             var post_id = $('#loginform').data('post-id');
             var ajaxUrl = ajaxLoginObject.ajaxurl;
             if (typeof grecaptcha === 'undefined') { // check if recaptcha script is loaded
-                submitRequestAjax(ajaxUrl, 'custom_ajax_lp_test', ajaxLoginObject.requestnonce, user, post_id, "");
+                var formData = {
+                    'action': 'custom_ajax_lp_test', //calls wp_ajax_nopriv_custom_ajax_lp_test
+                    'user': user,
+                    'security': ajaxLoginObject.requestnonce,
+                    'recaptcha_token': "",
+                    'post_id': post_id
+                };
+                submitAjax(ajaxUrl, formData);
             } else {
                 grecaptcha.ready(() => {
                     grecaptcha.execute(ajaxLoginObject.recaptchav3, { action: 'lp_request' }).then((token) => { 
 
-                        submitRequestAjax(ajaxUrl, 'custom_ajax_lp_test', ajaxLoginObject.requestnonce, user, post_id, token);
-
+                    var formData = {
+                        'action': 'custom_ajax_lp_test', //calls wp_ajax_nopriv_custom_ajax_lp_test
+                        'user': user,
+                        'security': ajaxLoginObject.requestnonce,
+                        'recaptcha_token': token,
+                        'post_id': post_id
+                    };
+                    submitAjax(ajaxUrl, formData);
                     }).catch((err) => console.error('Login error:', err));
                 });
             }
@@ -48,11 +61,32 @@ jQuery(document).ready(function($) {
             var ajaxUrl = ajaxLoginObject.ajaxurl;
 
             if (typeof grecaptcha === 'undefined') { // check if recaptcha script is loaded
-                submitResetAjax(ajaxUrl, 'custom_ajax_lp_reset_test', ajaxLoginObject.resetnonce, key, login,pwd,pwdConf, post_id, "");
+                    var formData = {
+                        'action': 'custom_ajax_lp_reset_test', //calls wp_ajax_nopriv_custom_ajax_lp_reset_test
+                        'key': key,
+                        'security': ajaxLoginObject.resetnonce,
+                        'recaptcha_token': "",
+                        'login': login,
+                        'pass1': pwd,
+                        'pass2': pwdConf,
+                        'post_id': post_id
+                    };
+                    submitAjax(ajaxUrl, formData);
             } else {
                 grecaptcha.ready(() => {
                     grecaptcha.execute(ajaxLoginObject.recaptchav3, { action: 'lp_reset' }).then((token) => { 
-                        submitResetAjax(ajaxUrl, 'custom_ajax_lp_reset_test', ajaxLoginObject.resetnonce, key, login,pwd,pwdConf, post_id, token)
+                        var formData = {
+                                'action': 'custom_ajax_lp_reset_test', //calls wp_ajax_nopriv_custom_ajax_lp_reset_test
+                                'key': key,
+                                'security': ajaxLoginObject.resetnonce,
+                                'recaptcha_token': token,
+                                'login': login,
+                                'pass1': pwd,
+                                'pass2': pwdConf,
+                                'post_id': post_id
+                            };
+                        submitAjax(ajaxUrl, formData);
+
                     }).catch((err) => console.error('Login error:', err));
                 });
             }
@@ -60,21 +94,18 @@ jQuery(document).ready(function($) {
         }
     });
 
-    function submitRequestAjax(ajaxUrl, action, nonce, user, post_id, token){
+    function submitAjax(ajaxUrl, formData){
                         $.ajax({
                             type: 'POST',
                             dataType: 'JSON',
                             url: ajaxUrl,
-                            data: {
-                                'action': action, //calls wp_ajax_nopriv_custom_ajax_lp_test
-                                'user': user,
-                                'security': nonce,
-                                'recaptcha_token': token,
-                                'post_id': post_id
-                            },
+                            data: formData,
                             success: function(data){
                                 if(data.success){
                                     $(".custom-login-reg-login-error").addClass("greenText");
+                                    if (data.redirect && data.redirect.length > 0) {
+                                        window.location.href = data.redirect;
+                                    }
                                 }
                                 removeSpinner(data.message);
                                 console.log(data);
@@ -86,37 +117,6 @@ jQuery(document).ready(function($) {
                             error: function(data){
                                 removeSpinner("Invalid Form Data.");
                                 console.log("Error...");
-                            }
-                        });
-    }
-
-    function submitResetAjax(ajaxUrl, action, nonce, key, login, pwd, pwdConf, post_id, token){
-                        $.ajax({
-                            type: 'POST',
-                            dataType: 'JSON',
-                            url: ajaxUrl,
-                            data: {
-                                'action': action, //calls wp_ajax_nopriv_custom_ajax_lp_reset_test
-                                'key': key,
-                                'security': nonce,
-                                'recaptcha_token': token,
-                                'login': login,
-                                'pass1': pwd,
-                                'pass2': pwdConf,
-                                'post_id': post_id
-                            },
-                            success: function(data){
-                                removeSpinner(data.message);
-                                if (data.success && data.redirect && data.redirect.length > 0) {
-                                    $(".custom-login-reg-login-error").addClass("greenText");
-                                    window.location.href = data.redirect;
-                                }
-                            },
-                            failure: function(data){
-                                removeSpinner("Invalid user data. Please try again.");
-                            },
-                            error: function(data){
-                                removeSpinner(data.message);
                             }
                         });
     }
