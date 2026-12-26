@@ -17,14 +17,27 @@ jQuery(document).ready(function($) {
             console.log("Parts of form are empty...");
             return;
         }
+
+            var redirect = document.querySelector('input[name="redirect_to"]').value
+            var remember = $('form #rememberme').attr("checked") == "checked" ? true : false;
+            //var security = ajaxLoginObject.nonce;//$('form #security').val();
+            var ajaxUrl = ajaxLoginObject.ajaxurl;
+            //console.log("Testing submit event..." + redirect + " " + " - " + security + " - " + ajaxUrl);
+
+        if (typeof grecaptcha === 'undefined') { // check if recaptcha script is loaded
+            submitAjax(ajaxUrl, user, pwd, redirect, remember, "");
+        } else {
+
         grecaptcha.ready(() => {
             grecaptcha.execute(ajaxLoginObject.recaptchav3, { action: 'login' }).then((token) => { 
+                    submitAjax(ajaxUrl, user, pwd, redirect, remember, token);
 
-                var redirect = document.querySelector('input[name="redirect_to"]').value
-                var remember = $('form #rememberme').attr("checked") == "checked" ? true : false;
-                //var security = ajaxLoginObject.nonce;//$('form #security').val();
-                var ajaxUrl = ajaxLoginObject.ajaxurl;
-                //console.log("Testing submit event..." + redirect + " " + " - " + security + " - " + ajaxUrl);
+                }).catch((err) => console.error('Login error:', err));
+            });
+        }
+    });
+
+    function submitAjax(ajaxUrl, user, pwd, redirect, remember, token){
                     $.ajax({
                         type: 'POST',
                         dataType: 'JSON',
@@ -60,9 +73,7 @@ jQuery(document).ready(function($) {
                             console.log("Error...");
                         }
                     });
-                }).catch((err) => console.error('Login error:', err));
-            });
-        });
+    }
 
         function showSpinner(){
         $(".custom-login-reg-login-error").empty();

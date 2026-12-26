@@ -218,7 +218,7 @@ function find_my_block_message($blocks, $target_block_name, $attributeName) {
 
 function processReCaptcha($action){
     $options = get_option(MSP_OPTION_NAME);
-    if(!isset($options['recaptchav3_enabled']) && !$options['recaptchav3_enabled']) wp_send_json( array( 'message' => 'reCAPTCHA not enabled.' ) );
+    if(!isset($options['recaptchav3_enabled']) || !$options['recaptchav3_enabled']) return;
 
     $token      = isset( $_POST['recaptcha_token'] ) ? sanitize_text_field( wp_unslash( $_POST['recaptcha_token'] ) ) : '';
     $secret_key = $options['recaptchav3_secret_key'];

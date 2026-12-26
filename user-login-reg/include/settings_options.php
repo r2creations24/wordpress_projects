@@ -1,6 +1,5 @@
 <?php
 
-
 define( 'SMTP_HOST', 'mail.server.com' );
 define( 'SMTP_AUTH', true );
 define( 'SMTP_PORT', 587 ); // Use 587 for TLS or 465 for SSL
