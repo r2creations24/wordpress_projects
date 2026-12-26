@@ -1,5 +1,16 @@
 <?php
 
+/*
+define( 'SMTP_HOST', 'mail.server.com' );
+define( 'SMTP_AUTH', true );
+define( 'SMTP_PORT', 587 ); // Use 587 for TLS or 465 for SSL
+define( 'SMTP_SECURE', 'tls' ); // 'tls' or 'ssl'
+define( 'SMTP_USERNAME', 'user@server.com' );
+define( 'SMTP_PASSWORD', 'password' );
+define( 'SMTP_FROM', 'user@server.com' );
+define( 'SMTP_FROMNAME', 'Site Name' );
+*/
+
 add_action( 'phpmailer_init', 'my_plugin_configure_smtp');
 function my_plugin_configure_smtp( $phpmailer ) {
     $options = get_option(MSP_OPTION_NAME);
