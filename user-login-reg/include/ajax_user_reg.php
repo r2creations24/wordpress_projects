@@ -55,8 +55,9 @@ function handle_ajax_user_reg_verif(){
 
     wp_set_current_user( $user_id );
     wp_set_auth_cookie( $user_id ); 
-     
-    deleteTransientKey($transient_key);
+    
+    updateTransientAttempt($transient_key);
+    //deleteTransientKey($transient_key);
 
     wp_send_json( array( 'success' => true, 'loggedin' => true, 'redirect' => home_url(), 'message' => __('User creating. Logging in...', 'custom-user-reg' ) ) );
 }
@@ -97,8 +98,6 @@ function handle_ajax_user_reg(){
     $slug_name = $post->post_name;
 
     createTokenSendVerificationEmail($slug_name, $username, $email, $pass1);
-
-    updateTransientAttempt($transient_key);
     
     //wp_send_json( array( 'success' => true, 'message' => __('Testing...', 'custom-user-reg' ) ) );
     
@@ -163,13 +162,14 @@ function handle_ajax_user_reg(){
 function validateRegAttempts($transient_key){
     $max_attempts = 1;
     $attempts     = (int) get_transient( $transient_key );
-    if ( $attempts >= $max_attempts ) {
+    if ( $attempts > $max_attempts ) {
         $max_attempts = 1;
         $attempts     = (int) get_transient( $transient_key );
 
         if ( $attempts >= $max_attempts ) {
-            wp_json_encode(array('lockout'=>true, 'loggedin'=>false, 'message'=>__('Lockout attempts reached...'))); 
-            die();
+            wp_send_json( array(
+            'success' => false,'message' => __( 'Lockout attempts reached...', 'custom-user-reg' ) ) );
+            //wp_json_encode(array('lockout'=>true, 'loggedin'=>false, 'message'=>__('Lockout attempts reached...'))); 
         }
     }
 }

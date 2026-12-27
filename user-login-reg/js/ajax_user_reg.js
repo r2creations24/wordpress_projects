@@ -124,8 +124,8 @@ jQuery(document).ready(function($) {
                                 console.log("Failed...");
                             },
                             error: function(data){
-                                removeSpinner("Form Data Invalid.");
-                                console.log("Error...");
+                                removeSpinner(data.loggedin + "Form Data Invalid.");
+                                console.log(data + "Error...");
                             }
                         });
     }
